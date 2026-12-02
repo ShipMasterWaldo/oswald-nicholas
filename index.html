@@ -33,13 +33,13 @@ nav .l,nav .r{display:flex;gap:clamp(14px,3vw,32px);flex-wrap:wrap}nav .r{justif
 nav .name{font-family:"Instrument Serif",serif;font-size:clamp(28px,3.4vw,44px);letter-spacing:0;text-transform:none;opacity:1;text-align:center;white-space:nowrap}
 .burger,.mx{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;position:relative;padding:0}
 .burger span,.mx span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .3s ease}
-.burger span:first-child{top:18px}.burger span:last-child{top:25px}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:28px}
 .mx span:first-child{top:21px;transform:rotate(45deg)}.mx span:last-child{top:21px;transform:rotate(-45deg)}
 .mnav{display:none}
 @media(max-width:760px){
 nav .wrap{grid-template-columns:1fr auto;gap:8px;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-bottom:20px}
 nav .l,nav .r{display:none}nav .name{text-align:left;font-size:30px}
-.burger{display:block;margin-right:-10px}
+.burger{display:block;margin-right:-10px;align-self:center;transform:translateY(-8.5px)}
 .mnav{display:flex;position:fixed;inset:0;z-index:50;background:#0a0a0a;color:#ebebe9;flex-direction:column;justify-content:center;padding:0 32px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 .mnav.on{opacity:1;visibility:visible;transition:opacity .35s ease}
 .mnav .mx{display:block;position:absolute;top:calc(26px + env(safe-area-inset-top,0px));right:22px}
@@ -313,7 +313,7 @@ body[data-page="films"] nav{color:var(--ink)}
     <div class="l"><a href="#films" data-n="films">Films</a><a href="#photography" data-n="photography">Photography</a></div>
     <a class="name" href="#" data-n="home">Oswald Nicholas</a>
     <div class="r"><a href="#store" data-n="store">Store</a><a href="#about" data-n="about">About</a></div>
-    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mnav" id="mnav" aria-hidden="true"><button class="mx" type="button" aria-label="Close menu"><span></span><span></span></button><div class="mlinks"><a href="#" data-n="home">Home</a><a href="#films" data-n="films">Films</a><a href="#photography" data-n="photography">Photography</a><a href="#store" data-n="store">Store</a><a href="#about" data-n="about">About</a></div></div>
