@@ -95,7 +95,7 @@ nav .l,nav .r{display:none}nav .name{text-align:left;font-size:30px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
 .filters button{font:inherit;font-size:15px;background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 18px;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{columns:3 220px;column-gap:16px}
+.grid{display:flex;gap:16px;align-items:flex-start}.gcol{flex:1 1 0;min-width:0}
 .ph{break-inside:avoid;margin:0 0 16px;border-radius:6px;overflow:hidden}
 .ph div{width:100%}.ph figcaption{font-size:14px;color:var(--muted);padding:8px 2px 0}
 .ph.hide{display:none}
@@ -386,7 +386,7 @@ body[data-page="films"] nav{color:var(--ink)}
       <figure class="ph" data-c="water"><div class="t5" style="aspect-ratio:1/1"></div><figcaption>Reef, late afternoon</figcaption></figure>
       <figure class="ph" data-c="people"><img src="photos/motuan-dancer.jpg" width="1500" height="1000" loading="lazy" style="display:block;width:100%;height:auto" alt="Smiling female Motuan dancer wearing a white and brown feather headdress, with painted face markings and a black bead necklace"><figcaption>Female traditional Motuan dancer, Central Province, Papua New Guinea</figcaption></figure>
       <figure class="ph" data-c="landscape"><div class="t1" style="aspect-ratio:3/2"></div><figcaption>Forest road, first rain</figcaption></figure>
-      <figure class="ph" data-c="water"><div class="t3" style="aspect-ratio:3/4"></div><figcaption>River bend</figcaption></figure>
+      <figure class="ph" data-c="water"><div class="t3" style="aspect-ratio:3/2"></div><figcaption>River bend</figcaption></figure>
     </div>
   </div></section>
 </div>
@@ -693,11 +693,24 @@ body[data-page="films"] nav{color:var(--ink)}
   document.querySelectorAll(".filters button").forEach(function(b){
     b.addEventListener("click",function(){
       document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
-      document.querySelectorAll(".ph").forEach(function(f){
-        f.classList.toggle("hide",b.dataset.f!=="all"&&f.dataset.c!==b.dataset.f);
-      });
+      curF=b.dataset.f;layoutGrid();
     });
   });
+  /* Balanced masonry: photos flow left to right and each goes into the shortest column */
+  var gridEl=document.querySelector("#v-photography .grid"),gridAll=[].slice.call(gridEl.children),curF="all",gridN=0;
+  function layoutGrid(){
+    var w=gridEl.clientWidth;if(!w)return;
+    var n=Math.max(1,Math.min(3,Math.floor((w+16)/236)));gridN=n;
+    gridEl.textContent="";var cols=[];
+    for(var i=0;i<n;i++){var c=document.createElement("div");c.className="gcol";gridEl.appendChild(c);cols.push(c)}
+    gridAll.forEach(function(f){
+      if(curF!=="all"&&f.dataset.c!==curF)return;
+      var best=cols[0];cols.forEach(function(c){if(c.offsetHeight<best.offsetHeight)best=c});
+      best.appendChild(f)})}
+  window.layoutGrid=layoutGrid;
+  window.addEventListener("resize",function(){var w=gridEl.clientWidth;if(w&&Math.max(1,Math.min(3,Math.floor((w+16)/236)))!==gridN)layoutGrid()});
+  window.addEventListener("hashchange",function(){setTimeout(layoutGrid,60)});
+  layoutGrid();setTimeout(layoutGrid,400);window.addEventListener("load",layoutGrid);
 })();
 </script>
 </body>
