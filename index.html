@@ -438,7 +438,7 @@ body[data-page="films"] nav{color:var(--ink)}
   var pages=["home","films","photography","store","about"];
   var stackRO,stackEls=[];
   /* Paste a YouTube link (or the 11-character video ID) between the quotes for each title. Titles with a link open in a video player; empty ones behave as before. */
-  var VIDEOS={"Showreel":"","Sea Women of Melanesia":"https://youtu.be/60-lq-OzoWg","Salt and Ember":"","Canopy Hours":"","Reef Keepers":"","Ice Is a Language":"","Highland Light":""};
+  var VIDEOS={"Showreel":"","Sea Women of Melanesia":"https://youtu.be/60-lq-OzoWg","Salt and Ember":"https://youtu.be/xuAvkq_0w00","Canopy Hours":"","Reef Keepers":"","Ice Is a Language":"","Highland Light":""};
   function ytId(s){s=(s||"").trim();if(!s)return "";var m=s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(s)?s:""}
   var lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Video player");
   lb.innerHTML='<button class="lbx" aria-label="Close video">Close</button><div class="lbv"></div>';document.body.appendChild(lb);
