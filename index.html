@@ -306,7 +306,7 @@ body[data-page="films"] nav{color:var(--ink)}
   <section class="sel"><div class="wrap"><h2>Selected projects</h2></div>
     <div class="strip" tabindex="0" aria-label="Selected projects">
       <a class="card" href="#films"><div class="thumb t1 s1"></div><h3>Sea Women of Melanesia</h3><div class="meta">Papua New Guinea</div></a>
-      <a class="card" href="#films"><div class="thumb t2 s2"></div><h3>Salt and Ember</h3><div class="meta">8.36° S, 116.08° E</div></a>
+      <a class="card" href="#films"><div class="thumb t2 s2"></div><h3>Cocoa Farmers of Samban</h3><div class="meta">Documentary</div></a>
       <a class="card" href="#films"><div class="thumb t3 s3"></div><h3>Canopy Hours</h3><div class="meta">1.12° N, 112.56° E</div></a>
       <a class="card" href="#photography"><div class="thumb t4 s4"></div><h3>Ice Is a Language</h3><div class="meta">45.92° N, 6.87° E</div></a>
       <a class="card" href="#films"><div class="thumb t5 s5"></div><h3>Reef Keepers</h3><div class="meta">10.66° N, 122.32° E</div></a>
@@ -337,7 +337,7 @@ body[data-page="films"] nav{color:var(--ink)}
   <header class="head"><div class="wrap"><h1>Films</h1><p>Documentaries, series and branded work shot on location, mostly in places far from a film set.</p></div></header>
   <section><div class="wrap">
     <div class="film"><div class="thumb t1 s1"></div><div><h3>Sea Women of Melanesia</h3><div class="meta">Papua New Guinea</div><p>Women in Papua New Guinea protecting coral reefs and the coastal communities that depend on them.</p></div></div>
-    <div class="film"><div class="thumb t2 s2"></div><div><h3>Salt and Ember</h3><div class="meta">2025 · Short film · Director, DOP · 8.36° S, 116.08° E</div><p>Salt farmers and fire dancers share one coastline and one fading tradition.</p></div></div>
+    <div class="film"><div class="thumb t2 s2"></div><div><h3>Cocoa Farmers of Samban</h3><div class="meta">Documentary</div><p>A documentary following the cocoa farming community of Samban.</p></div></div>
     <div class="film"><div class="thumb t3 s3"></div><div><h3>Canopy Hours</h3><div class="meta">2025 · Series · DOP · 1.12° N, 112.56° E</div><p>Four episodes following forest communities as logging roads reach their villages.</p></div></div>
     <div class="film"><div class="thumb t5 s5"></div><div><h3>Reef Keepers</h3><div class="meta">2024 · Campaign · DOP, Editor · 10.66° N, 122.32° E</div><p>A coral restoration team, filmed over and under the water.</p></div></div>
   </div></section>
@@ -438,7 +438,7 @@ body[data-page="films"] nav{color:var(--ink)}
   var pages=["home","films","photography","store","about"];
   var stackRO,stackEls=[];
   /* Paste a YouTube link (or the 11-character video ID) between the quotes for each title. Titles with a link open in a video player; empty ones behave as before. */
-  var VIDEOS={"Showreel":"","Sea Women of Melanesia":"https://youtu.be/60-lq-OzoWg","Salt and Ember":"https://youtu.be/xuAvkq_0w00","Canopy Hours":"","Reef Keepers":"","Ice Is a Language":"","Highland Light":""};
+  var VIDEOS={"Showreel":"","Sea Women of Melanesia":"https://youtu.be/60-lq-OzoWg","Cocoa Farmers of Samban":"https://youtu.be/xuAvkq_0w00","Canopy Hours":"","Reef Keepers":"","Ice Is a Language":"","Highland Light":""};
   function ytId(s){s=(s||"").trim();if(!s)return "";var m=s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(s)?s:""}
   var lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Video player");
   lb.innerHTML='<button class="lbx" aria-label="Close video">Close</button><div class="lbv"></div>';document.body.appendChild(lb);
@@ -504,7 +504,7 @@ body[data-page="films"] nav{color:var(--ink)}
     e.preventDefault();window.scrollBy({top:dy*.3,behavior:"instant"})
   },{passive:false});
   (function(){var first=document.querySelector("#v-films .film");if(!first)return;var wrap=first.parentNode,
-    CATS={"Sea Women of Melanesia":"documentary ngo","Salt and Ember":"documentary","Canopy Hours":"branded","Reef Keepers":"commercial ngo"},
+    CATS={"Sea Women of Melanesia":"documentary ngo","Cocoa Farmers of Samban":"documentary","Canopy Hours":"branded","Reef Keepers":"commercial ngo"},
     bar=document.createElement("div");bar.className="fbar";bar.setAttribute("role","group");bar.setAttribute("aria-label","Filter films");
     [["all","All"],["documentary","Documentary"],["commercial","Commercial"],["branded","Branded"],["ngo","NGO"]].forEach(function(c,i){var b=document.createElement("button");b.textContent=c[1];b.dataset.f=c[0];b.setAttribute("aria-pressed",i===0?"true":"false");bar.appendChild(b)});
     wrap.insertBefore(bar,first);
