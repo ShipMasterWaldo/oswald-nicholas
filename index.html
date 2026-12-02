@@ -206,7 +206,8 @@ body[data-page="photography"] nav{color:var(--ink)}
 .strip .card{flex:0 0 clamp(300px,44vw,720px)}
 .strip .card h3,.strip .card .meta{transition:opacity .35s ease}.strip .card.bk h3,.strip .card.bk .meta{opacity:0}
 .strip{overflow-y:hidden;overscroll-behavior-x:contain;position:relative;padding-top:10px;padding-bottom:24px;margin-bottom:0;perspective:1300px;perspective-origin:50% 45%}
-.strip .card{transform-origin:50% 50%;will-change:transform,opacity,filter;backface-visibility:hidden}.strip{cursor:grab}.strip.drag{cursor:grabbing;user-select:none}
+.strip .card{transform-origin:50% 50%;will-change:transform,opacity;backface-visibility:hidden}
+.strip .card .thumb::before{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}.strip{cursor:grab}.strip.drag{cursor:grabbing;user-select:none}
 @media(prefers-reduced-motion:reduce){.strip{perspective:none}}
 
 /* selected projects ambience */
@@ -215,6 +216,7 @@ body[data-page="photography"] nav{color:var(--ink)}
 .amb{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .amb i{position:absolute;inset:-12% -4%;background-size:100% 100%;background-repeat:no-repeat;opacity:0;transition:opacity 1.4s ease}
 .amb i.on{opacity:.4}
+@media(min-width:2400px){.amb{left:50%;right:auto;width:2400px;margin-left:-1200px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
 .amb::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--hero) 0%,rgba(10,10,10,0) 28%,rgba(10,10,10,0) 62%,var(--hero) 100%)}
 .amb b{position:absolute;left:0;right:0;top:48%;transform:translateY(-50%);text-align:center;white-space:nowrap;font:400 clamp(110px,21vw,330px)/1 "Instrument Serif",Georgia,serif;color:transparent;-webkit-text-stroke:1px rgba(238,240,234,.09);letter-spacing:.01em;z-index:1}
 .rail{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px clamp(20px,5vw,48px) 0;max-width:1280px;margin:0 auto;width:100%}
@@ -323,6 +325,7 @@ body[data-page="films"] nav{color:var(--ink)}
 .card:focus-visible .thumb::after{opacity:1;transform:translate(-50%,-50%)}
 
 .hero .frame,.hero .mid,.hero .foot{will-change:transform,opacity}
+.hero .frame::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--hd,0);pointer-events:none;will-change:opacity}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1}.js .rv.in,.js .hero *,.js nav .wrap>*{animation:none!important}.btn,.card .thumb,.trip h3,.film h3{transition:none}.btn:hover,.card:hover .thumb,.trip:hover h3,.film:hover h3{transform:none}}
 
 /* Hover effects only where there is a real pointer; touch screens never get a stuck hover */
@@ -723,7 +726,7 @@ nav .name:hover .in{transform:translateY(-100%)}
   var hero=document.querySelector(".hero"),fr=hero.querySelector(".frame"),mid=hero.querySelector(".mid"),ft=hero.querySelector(".foot"),tk=false;
   function fx(){tk=false;if(reduce||hero.offsetParent===null)return;
     var p=Math.min(Math.max(window.scrollY/window.innerHeight,0),1);
-    fr.style.transform="scale("+(1+p*.08)+")";if(!touchUI)fr.style.filter="brightness("+(1-p*.55)+")";
+    fr.style.transform="scale("+(1+p*.08)+")";fr.style.setProperty("--hd",(p*.55).toFixed(3));
     var y=Math.min(window.scrollY,window.innerHeight),o=Math.max(1-p*1.6,0);mid.style.opacity=ft.style.opacity=o;mid.style.transform=ft.style.transform="translateY("+(-y)+"px)"}
   window.addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(fx)}},{passive:true});
   /* Z-space carousel: cards sit on a cylinder, the centre one faces front and the rest swing back in depth */
@@ -740,7 +743,7 @@ nav .name:hover .in{transform:translateY(-100%)}
       c.style.transform="translate3d("+(ox-d).toFixed(1)+"px,"+(-a*12).toFixed(1)+"px,"+(-a*250).toFixed(1)+"px)";
       c.style.opacity=op.toFixed(3);
       var z=Math.round(100-a*20);if(z!==c._z){c._z=z;c.style.zIndex=z}
-      if(!touchUI)c.style.filter="blur("+Math.min(2,.9*a).toFixed(1)+"px) brightness("+(1-.17*a).toFixed(2)+")";
+      var dm=(.17*a).toFixed(2);if(dm!==c._dm){c._dm=dm;c.style.setProperty("--dim",dm)}
       var bk=a>.4;if(bk!==c._bk){c._bk=bk;c.classList.toggle("bk",bk)}}}
   /* slideshow: rest on a project ~5s, then glide to the next */
   function nextCard(){var W=strip.clientWidth,mid=strip.scrollLeft+W/2,bi=0,bd=1e9;
