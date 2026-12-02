@@ -367,6 +367,7 @@ body[data-page="films"] nav{color:var(--ink)}
     <div class="film"><div class="thumb t2 s2"></div><div><h3>Cocoa Farmers of Samban</h3><div class="meta">Documentary</div><p>A documentary following the cocoa farming community of Samban.</p></div></div>
     <div class="film"><div class="thumb t3 s3"></div><div><h3>Canopy Hours</h3><div class="meta">2025 · Series · DOP · 1.12° N, 112.56° E</div><p>Four episodes following forest communities as logging roads reach their villages.</p></div></div>
     <div class="film"><div class="thumb t5 s5"></div><div><h3>Reef Keepers</h3><div class="meta">Documentary</div><p>A documentary film by Oswald Nicholas.</p></div></div>
+    <div class="film"><div class="thumb t6 s6"></div><div><h3>Visit Papua New Guinea</h3><div class="meta">Travel</div><p>A travel film about Papua New Guinea.</p></div></div>
   </div></section>
 </div>
 
@@ -465,7 +466,7 @@ body[data-page="films"] nav{color:var(--ink)}
   var pages=["home","films","photography","store","about"];
   var stackRO,stackEls=[];
   /* Paste a YouTube link (or the 11-character video ID) between the quotes for each title. Titles with a link open in a video player; empty ones behave as before. */
-  var VIDEOS={"Showreel":"","Sea Women of Melanesia":"https://youtu.be/60-lq-OzoWg","Cocoa Farmers of Samban":"https://youtu.be/xuAvkq_0w00","Canopy Hours":"","Reef Keepers":"https://youtu.be/iM53m4wdALo","Ice Is a Language":"","Highland Light":""};
+  var VIDEOS={"Showreel":"","Sea Women of Melanesia":"https://youtu.be/60-lq-OzoWg","Cocoa Farmers of Samban":"https://youtu.be/xuAvkq_0w00","Canopy Hours":"","Reef Keepers":"https://youtu.be/iM53m4wdALo","Visit Papua New Guinea":"https://youtu.be/pgJzP-CHdQg","Ice Is a Language":"","Highland Light":""};
   function ytId(s){s=(s||"").trim();if(!s)return "";var m=s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(s)?s:""}
   var lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Video player");
   lb.innerHTML='<button class="lbx" aria-label="Close video">Close</button><div class="lbv"></div>';document.body.appendChild(lb);
@@ -538,9 +539,9 @@ body[data-page="films"] nav{color:var(--ink)}
     e.preventDefault();window.scrollBy({top:dy*.3,behavior:"instant"})
   },{passive:false});
   (function(){var first=document.querySelector("#v-films .film");if(!first)return;var wrap=first.parentNode,
-    CATS={"Sea Women of Melanesia":"documentary ngo","Cocoa Farmers of Samban":"documentary","Canopy Hours":"branded","Reef Keepers":"documentary"},
+    CATS={"Sea Women of Melanesia":"documentary ngo","Cocoa Farmers of Samban":"documentary","Canopy Hours":"branded","Reef Keepers":"documentary","Visit Papua New Guinea":"travel"},
     bar=document.createElement("div");bar.className="fbar";bar.setAttribute("role","group");bar.setAttribute("aria-label","Filter films");
-    [["all","All"],["documentary","Documentary"],["commercial","Commercial"],["branded","Branded"],["ngo","NGO"]].forEach(function(c,i){var b=document.createElement("button");b.textContent=c[1];b.dataset.f=c[0];b.setAttribute("aria-pressed",i===0?"true":"false");bar.appendChild(b)});
+    [["all","All"],["documentary","Documentary"],["commercial","Commercial"],["branded","Branded"],["ngo","NGO"],["travel","Travel"]].forEach(function(c,i){var b=document.createElement("button");b.textContent=c[1];b.dataset.f=c[0];b.setAttribute("aria-pressed",i===0?"true":"false");bar.appendChild(b)});
     wrap.insertBefore(bar,first);
     wrap.querySelectorAll(".film").forEach(function(f){var h=f.querySelector("h3");f.dataset.cat=CATS[h?h.textContent.trim():""]||"";f.lastElementChild.dataset.label=f.dataset.cat.toUpperCase().split(" ").join(" · ")});
     bar.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
