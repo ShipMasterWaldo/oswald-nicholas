@@ -255,6 +255,13 @@ body[data-page="films"] nav{color:var(--ink)}
 #v-films .film h3{opacity:0;transition:opacity .09s linear,font-size 0s}
 #v-films .film:hover h3,#v-films .film:focus-visible h3{opacity:1}
 #v-films .film:hover h3,#v-films .film:focus-visible h3{transition:opacity .45s ease .05s,font-size .45s ease}
+/* Title stays centred in place and simply fades, in and out (no jump to the bottom-left) */
+#v-films .film>div:last-child{justify-content:center;align-items:center;text-align:center}
+#v-films .film h3,#v-films .film:hover h3,#v-films .film:focus-visible h3{font-size:clamp(30px,3.4vw,52px);transition:opacity .4s ease}
+#v-films .film:hover h3,#v-films .film:focus-visible h3{transition:opacity .45s ease .05s}
+#v-films .film>div:last-child::before{width:90px;height:1px;margin-bottom:18px;transform:scaleX(0);transition:transform .4s ease}
+#v-films .film:hover>div:last-child::before,#v-films .film:focus-visible>div:last-child::before{transform:scaleX(1)}
+#v-films .film>div:last-child::after{height:1.2em;margin-top:14px}
 #v-films .film>div:last-child{background:transparent}
 #v-films>.head{min-height:clamp(440px,64vh,680px);background:linear-gradient(180deg,rgba(10,19,18,.75) 0%,rgba(10,19,18,.4) 45%,rgba(10,19,18,.08) 100%),linear-gradient(90deg,rgba(10,19,18,.5) 0%,rgba(10,19,18,0) 55%),url(photos/films-header.jpg) center 52%/cover no-repeat,var(--hero)}
 #v-films>.head p{color:rgba(238,240,234,.85)}
