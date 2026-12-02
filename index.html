@@ -449,12 +449,12 @@ body[data-page="films"] nav{color:var(--ink)}
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("on"))closeVid()});
   function vidFor(el){var h=el.querySelector("h3"),k=el.matches(".mid .btn")?"Showreel":(h?h.textContent.trim():"");return ytId(VIDEOS[k])}
   /* Titles with a YouTube link use that video's own thumbnail as their still. */
-  function ytThumb(el){var id=vidFor(el),t=el.querySelector(".thumb");if(!id||!t)return;
+  function ytThumb(id){
     var base="https://i.ytimg.com/vi/"+id+"/";
-    function set(u){t.style.backgroundImage="url("+u+")";t.style.backgroundPosition="50% 50%";t.style.backgroundSize="cover"}
-    var im=new Image();im.onload=function(){if(im.naturalWidth>400)set(im.src);else{var h=new Image();h.onload=function(){set(h.src)};h.src=base+"hqdefault.jpg"}};
-    im.onerror=function(){var h=new Image();h.onload=function(){set(h.src)};h.src=base+"hqdefault.jpg"};im.src=base+"maxresdefault.jpg"}
-  document.querySelectorAll(".card, .film").forEach(ytThumb);
+    function set(u){document.querySelectorAll(".card, .film").forEach(function(el){var t=el.querySelector(".thumb");if(t&&vidFor(el)===id){t.style.backgroundImage="url("+u+")";t.style.backgroundPosition="50% 50%";t.style.backgroundSize="cover"}})}
+    function hq(){var h=new Image();h.onload=function(){set(h.src)};h.src=base+"hqdefault.jpg"}
+    var im=new Image();im.onload=function(){if(im.naturalWidth>400)set(im.src);else hq()};im.onerror=hq;im.src=base+"maxresdefault.jpg"}
+  var seenYt={};document.querySelectorAll(".card, .film").forEach(function(el){var id=vidFor(el);if(id&&!seenYt[id]){seenYt[id]=1;ytThumb(id)}});
   document.querySelectorAll(".film").forEach(function(f){if(vidFor(f)){f.classList.add("hasv");f.tabIndex=0;f.setAttribute("role","button")}});
   document.addEventListener("click",function(e){var el=e.target.closest(".mid .btn, .card, .film");if(!el)return;var id=vidFor(el);if(id){e.preventDefault();openVid(id)}});
   document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("film")){var id=vidFor(e.target);if(id){e.preventDefault();openVid(id)}}});
